@@ -1,0 +1,84 @@
+<div class="page">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <span class="brand">🎓 Student Portal</span>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Student Registration</h2>
+      <p class="sub">Fill in your details to register</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="grid-2">
+          <div class="field">
+            <label>Full Name</label>
+            <input formControlName="fullName" type="text" placeholder="John Doe" />
+            @if (f['fullName'].invalid && f['fullName'].touched) {
+              <span class="field-error">Min 3 characters required</span>
+            }
+          </div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input formControlName="email" type="email" placeholder="john@example.com" />
+            @if (f['email'].invalid && f['email'].touched) {
+              <span class="field-error">Valid email required</span>
+            }
+          </div>
+
+          <div class="field">
+            <label>Phone Number</label>
+            <input formControlName="phone" type="text" placeholder="10-digit number" />
+            @if (f['phone'].invalid && f['phone'].touched) {
+              <span class="field-error">Enter a valid 10-digit phone number</span>
+            }
+          </div>
+
+          <div class="field">
+            <label>Date of Birth</label>
+            <input formControlName="dateOfBirth" type="date" />
+            @if (f['dateOfBirth'].invalid && f['dateOfBirth'].touched) {
+              <span class="field-error">Date of birth is required</span>
+            }
+          </div>
+
+          <div class="field">
+            <label>Course</label>
+            <select formControlName="course">
+              <option value="">Select a course</option>
+              <option>B.Tech Computer Science</option>
+              <option>B.Tech Electronics</option>
+              <option>BCA</option>
+              <option>MCA</option>
+              <option>MBA</option>
+              <option>B.Sc Mathematics</option>
+              <option>B.Com</option>
+            </select>
+            @if (f['course'].invalid && f['course'].touched) {
+              <span class="field-error">Please select a course</span>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Address</label>
+          <textarea formControlName="address" rows="3" placeholder="Enter your full address"></textarea>
+          @if (f['address'].invalid && f['address'].touched) {
+            <span class="field-error">Address is required</span>
+          }
+        </div>
+
+        @if (error) {
+          <div class="alert-error">{{ error }}</div>
+        }
+
+        <button type="submit" [disabled]="loading" class="btn-primary">
+          {{ loading ? 'Registering...' : 'Register Student' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
